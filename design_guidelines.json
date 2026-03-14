@@ -1,0 +1,128 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "Celestial Scripture",
+      "tone": "Ethereal, Contemplative, Infinite, Sacred",
+      "archetype": "Deep Celestial",
+      "theme_mode": "dark"
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Cinzel, serif",
+        "body": "Rajdhani, sans-serif",
+        "monospace": "Space Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-bold tracking-widest",
+        "h2": "text-3xl md:text-5xl font-light tracking-wide",
+        "h3": "text-xl md:text-2xl font-medium tracking-wider",
+        "body": "text-base md:text-lg leading-relaxed",
+        "caption": "text-xs md:text-sm text-muted-foreground uppercase tracking-[0.2em]"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Rajdhani:wght@300;400;500;600&family=Space+Mono&display=swap"
+      ]
+    },
+    "colors": {
+      "palette": {
+        "background": {
+          "void": "#020204",
+          "deep_space": "#050508",
+          "eclipse_core": "#000000"
+        },
+        "moon": {
+          "glow": "#FDFBD3",
+          "surface": "#E2E2E2",
+          "crater": "#9CA3AF",
+          "shadow": "#111111"
+        },
+        "eclipse": {
+          "ring": "#FF4500",
+          "bloom": "#7c2d12"
+        },
+        "text": {
+          "primary": "#F4F4F5",
+          "secondary": "#A1A1AA",
+          "accent": "#FDE047"
+        },
+        "ui": {
+          "border": "rgba(255, 255, 255, 0.1)",
+          "glass": "rgba(10, 10, 12, 0.6)",
+          "glass_border": "rgba(255, 255, 255, 0.05)"
+        }
+      },
+      "gradients": {
+        "starfield": "radial-gradient(circle at center, #1a1b26 0%, #000000 100%)",
+        "eclipse_glow": "radial-gradient(circle, rgba(255,69,0,0.2) 0%, rgba(0,0,0,0) 70%)"
+      }
+    },
+    "layout": {
+      "grid_system": "grid-cols-1 md:grid-cols-12 gap-8",
+      "spacing": {
+        "container_padding": "p-6 md:p-12",
+        "section_gap": "gap-12 md:gap-24"
+      },
+      "structure": {
+        "hero": "h-screen w-full flex flex-col justify-center items-center relative overflow-hidden",
+        "controls": "absolute bottom-12 left-0 right-0 z-50 flex justify-center",
+        "verse_card": "absolute top-1/2 left-4 md:left-12 -translate-y-1/2 max-w-md z-40"
+      }
+    },
+    "visual_enhancers": {
+      "glassmorphism": "backdrop-blur-xl bg-black/40 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]",
+      "neon_glow": "drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]",
+      "text_shadow": "text-shadow-sm",
+      "animations": {
+        "fade_in": "animate-in fade-in duration-1000",
+        "zoom_slow": "animate-in zoom-in-95 duration-[3000ms]"
+      }
+    },
+    "components": {
+      "buttons": {
+        "primary": "bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full px-8 py-3 transition-all duration-300 hover:scale-105 hover:glow",
+        "icon": "p-3 rounded-full hover:bg-white/10 transition-colors text-white/80 hover:text-white"
+      },
+      "inputs": {
+        "file_upload": "hidden"
+      },
+      "cards": {
+        "verse": "bg-black/20 backdrop-blur-md border-l-2 border-white/20 p-6 md:p-8"
+      }
+    }
+  },
+  "assets": {
+    "images": {
+      "moon_texture": {
+        "url": "https://images.unsplash.com/photo-1708331793097-f68739288549?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwxfHxmdWxsJTIwbW9vbiUyMHRleHR1cmUlMjBtYXAlMjBibGFjayUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzczNTMwNjA0fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Moon Surface Texture Map",
+        "usage": "Texture map for 3D Sphere in R3F"
+      },
+      "space_bg": {
+        "url": "https://images.unsplash.com/photo-1768329051020-489b1bc3f507?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHxkZWVwJTIwc3BhY2UlMjBzdGFyJTIwZmllbGQlMjBiYWNrZ3JvdW5kJTIwbmVidWxhfGVufDB8fHx8MTc3MzUzMDYwNXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Deep Space Particles",
+        "usage": "Background Layer"
+      }
+    },
+    "icons": "lucide-react"
+  },
+  "tech_stack_recommendations": {
+    "3d_engine": "React Three Fiber (@react-three/fiber, @react-three/drei) for the Moon Sphere",
+    "animation": "Framer Motion for UI transitions and text reveals",
+    "audio": "Native Web Audio API + Custom UI (Do not use default browser controls)",
+    "styling": "Tailwind CSS + Tailwind Animate"
+  },
+  "implementation_steps": [
+    "1. Setup React Three Fiber scene with a single SphereGeometry.",
+    "2. Apply the moon texture map to the sphere material.",
+    "3. Add a DirectionalLight to simulate the sun. Rotate the light (or the moon group) to create phases.",
+    "4. Implement 'Eclipse' state: Position a second sphere or shadow object to block the light, creating the 'Ring of Fire' effect.",
+    "5. Build the AudioContext logic to play MP3 and analyze frequencies.",
+    "6. Overlay the Bible Verse card using Framer Motion (AnimatePresence) triggered by phase change events.",
+    "7. Create a 'Starfield' component using R3F Points or simple Canvas 2D for the background."
+  ],
+  "universal_guidelines": {
+    "accessibility": "Ensure all interactive elements have aria-labels. Use sufficient contrast for text over stars.",
+    "testing": "Add data-testid to all controls: 'play-button', 'upload-input', 'phase-display', 'verse-text'.",
+    "responsive": "Moon must resize for mobile. Controls move to bottom sheet on small screens."
+  }
+}
