@@ -25,6 +25,7 @@ const LunarCalendar = () => {
   const [currentVerse, setCurrentVerse] = useState(null);
   const [verses, setVerses] = useState([]);
   const [audioFile, setAudioFile] = useState(null);
+  const [audioFileName, setAudioFileName] = useState(null);
   const [duration, setDuration] = useState(120);
   const [progress, setProgress] = useState(0);
   const audioRef = useRef(null);
@@ -52,9 +53,12 @@ const LunarCalendar = () => {
     if (file && file.type === 'audio/mpeg') {
       const url = URL.createObjectURL(file);
       setAudioFile(url);
+      setAudioFileName(file.name);
       
       axios.post(`${API}/audio-metadata?filename=${file.name}`)
         .catch(err => console.error('Error saving metadata:', err));
+    } else if (file) {
+      alert('Please select an MP3 file');
     }
   };
 
@@ -104,6 +108,8 @@ const LunarCalendar = () => {
     if (audioRef.current) {
       audioRef.current.currentTime = 0;
     }
+    setAudioFile(null);
+    setAudioFileName(null);
   };
 
   const handlePlayPause = () => {
@@ -174,7 +180,22 @@ const LunarCalendar = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-12 left-0 right-0 z-50 flex justify-center" data-testid="controls">
+      <div className="absolute bottom-12 left-0 right-0 z-50 flex flex-col items-center gap-3" data-testid="controls">
+        {/* File name indicator */}
+        {audioFileName && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-black/60 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full"
+          >
+            <p className="text-sm text-accent font-rajdhani flex items-center gap-2">
+              <span className="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+              {audioFileName}
+            </p>
+          </motion.div>
+        )}
+        
+        {/* Controls */}
         <div className="backdrop-blur-xl bg-black/40 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] rounded-full px-8 py-4 flex items-center gap-6">
           <button
             onClick={() => fileInputRef.current?.click()}
