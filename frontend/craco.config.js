@@ -38,6 +38,16 @@ let webpackConfig = {
     },
     configure: (webpackConfig) => {
 
+      // Add fallbacks for Node.js polyfills
+      webpackConfig.resolve.fallback = {
+        ...webpackConfig.resolve.fallback,
+        fs: false,
+        path: false,
+        crypto: false,
+        stream: false,
+        buffer: false,
+      };
+
       // Add ignored patterns to reduce watched directories
         webpackConfig.watchOptions = {
           ...webpackConfig.watchOptions,
