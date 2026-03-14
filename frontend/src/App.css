@@ -6,10 +6,29 @@
   box-sizing: border-box;
 }
 
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
 .App {
   width: 100%;
   height: 100vh;
   overflow: hidden;
+  position: relative;
+}
+
+/* Ensure proper viewport on mobile */
+@viewport {
+  width: device-width;
+  zoom: 1.0;
+}
+
+@media screen and (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
 }
 
 .bg-void {

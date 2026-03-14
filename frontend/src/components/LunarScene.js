@@ -1,15 +1,31 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const LunarScene = ({ phase, phaseName }) => {
   const canvasRef = useRef(null);
+  const containerRef = useRef(null);
+  const [dimensions, setDimensions] = useState({ width: 1920, height: 1080 });
+
+  useEffect(() => {
+    const updateDimensions = () => {
+      if (containerRef.current) {
+        const width = containerRef.current.clientWidth;
+        const height = containerRef.current.clientHeight;
+        setDimensions({ width, height });
+      }
+    };
+
+    updateDimensions();
+    window.addEventListener('resize', updateDimensions);
+    return () => window.removeEventListener('resize', updateDimensions);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
-    const width = canvas.width;
-    const height = canvas.height;
+    const width = dimensions.width;
+    const height = dimensions.height;
 
     const drawStarfield = () => {
       ctx.fillStyle = '#020204';
@@ -33,7 +49,7 @@ const LunarScene = ({ phase, phaseName }) => {
     const drawMoon = () => {
       const centerX = width / 2;
       const centerY = height / 2;
-      const radius = 150;
+      const radius = Math.min(width, height) * 0.15; // Responsive radius
 
       // Moon base
       const gradient = ctx.createRadialGradient(
@@ -130,14 +146,14 @@ const LunarScene = ({ phase, phaseName }) => {
     drawStarfield();
     drawMoon();
 
-  }, [phase, phaseName]);
+  }, [phase, phaseName, dimensions]);
 
   return (
-    <div className="absolute inset-0 z-10">
+    <div ref={containerRef} className="absolute inset-0 z-10">
       <canvas
         ref={canvasRef}
-        width={1920}
-        height={1080}
+        width={dimensions.width}
+        height={dimensions.height}
         className="w-full h-full"
         style={{ imageRendering: 'auto' }}
       />
